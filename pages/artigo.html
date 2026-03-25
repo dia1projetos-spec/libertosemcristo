@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Artigo | Libertos em Cristo</title>
+  <meta name="description" id="page-desc" content="Artigo do blog Libertos em Cristo">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .article-hero {
+      background: var(--deep);
+      padding: 160px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .article-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.1) 0%, transparent 60%);
+    }
+    .article-hero-inner {
+      position: relative;
+      max-width: 760px;
+    }
+    .article-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin: 16px 0;
+    }
+    .article-hero .excerpt {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .article-meta span {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .article-meta i { color: var(--gold); }
+    .article-body-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .article-content {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--text);
+    }
+    .article-content h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--deep);
+      margin: 40px 0 16px;
+    }
+    .article-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--deep);
+      margin: 32px 0 12px;
+    }
+    .article-content p { margin-bottom: 20px; }
+    .article-content blockquote {
+      border-left: 4px solid var(--gold);
+      padding: 16px 24px;
+      background: var(--cream-2);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin: 32px 0;
+    }
+    .article-share {
+      border-top: 1px solid rgba(201,168,76,0.2);
+      padding-top: 32px;
+      margin-top: 48px;
+    }
+    .article-share h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--deep);
+      margin-bottom: 16px;
+    }
+    .share-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--white);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .share-wa { background: #25D366; }
+    .share-fb { background: #1877F2; }
+    .share-copy { background: var(--gold); }
+    .related-articles { padding: 80px 0; background: var(--cream-2); }
+    .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+    .not-found { padding: 200px 24px; text-align: center; }
+    @media (max-width: 768px) { .related-grid { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🕊️</text></svg>">
+</head>
+<body>
+
+<header id="header" class="scrolled">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-main">Libertos em Cristo</span>
+        <span class="logo-sub">Comunidade de Fé</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Início</a></li>
+        <li><a href="/pages/blog.html">Blog</a></li>
+        <li><a href="/#biblioteca">Biblioteca</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/#membership" class="nav-member-btn">Quero Participar</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div id="article-wrap">
+  <div class="not-found" style="display:none;" id="not-found">
+    <h2 style="font-family:var(--font-display);font-size:2rem;">Artigo não encontrado</h2>
+    <p style="margin:16px 0;color:var(--text-light);">O artigo que você procura não existe ou foi removido.</p>
+    <a href="/pages/blog.html" class="btn-primary" style="display:inline-flex;margin-top:16px;">← Voltar ao Blog</a>
+  </div>
+
+  <div id="article-main" style="display:none;">
+    <!-- HERO -->
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-hero-inner">
+          <a href="/pages/blog.html" style="display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;">
+            <i class="fas fa-arrow-left"></i> Voltar ao Blog
+          </a>
+          <div id="art-category"></div>
+          <h1 id="art-title"></h1>
+          <p class="excerpt" id="art-excerpt"></p>
+          <div class="article-meta">
+            <span><i class="fas fa-user"></i> <span id="art-author"></span></span>
+            <span><i class="fas fa-calendar"></i> <span id="art-date"></span></span>
+            <span><i class="fas fa-clock"></i> <span id="art-read-time"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <main>
+    <div class="article-body-wrap">
+      <div class="article-content" id="art-content"></div>
+
+      <!-- SHARE -->
+      <div class="article-share">
+        <h4>Gostou? Compartilhe este artigo ✨</h4>
+        <div class="share-btns">
+          <a class="share-btn share-wa" id="share-wa" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+          <a class="share-btn share-fb" id="share-fb" target="_blank" rel="noopener">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </a>
+          <button class="share-btn share-copy" onclick="copyUrl()">
+            <i class="fas fa-link"></i> Copiar Link
+          </button>
+        </div>
+      </div>
+    </div>
+    </main>
+
+    <!-- RELATED -->
+    <section class="related-articles">
+      <div class="container">
+        <span class="section-tag">Continue Lendo</span>
+        <h2 class="section-title">Artigos <span>Relacionados</span></h2>
+        <div class="related-grid" id="related-grid"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer id="footer">
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center;">
+      <p>© 2025 Libertos em Cristo. <a href="/pages/blog.html" style="color:var(--gold)">← Voltar ao Blog</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const DB = { get(k) { try { return JSON.parse(localStorage.getItem('lec_'+k))||[]; } catch { return []; } } };
+  
+  const slug = new URLSearchParams(window.location.search).get('slug');
+  const articles = DB.get('articles');
+  const article = articles.find(a => a.slug === slug && a.published);
+
+  if (!article) {
+    document.getElementById('not-found').style.display = 'block';
+  } else {
+    document.getElementById('article-main').style.display = 'block';
+    
+    // SEO
+    document.getElementById('page-title').textContent = article.title + ' | Libertos em Cristo';
+    document.getElementById('page-desc').content = article.excerpt;
+
+    // Hero
+    document.getElementById('art-category').innerHTML = `<span class="section-tag">${article.category}</span>`;
+    document.getElementById('art-title').textContent = article.title;
+    document.getElementById('art-excerpt').textContent = article.excerpt;
+    document.getElementById('art-author').textContent = article.author;
+    document.getElementById('art-date').textContent = new Date(article.date).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+    document.getElementById('art-read-time').textContent = article.readTime + ' de leitura';
+
+    // Content
+    const content = document.getElementById('art-content');
+    content.innerHTML = article.content || `<p>${article.excerpt}</p><p>Conteúdo completo em breve.</p>`;
+
+    // Share
+    const url = encodeURIComponent(window.location.href);
+    const text = encodeURIComponent(article.title + ' - Libertos em Cristo');
+    document.getElementById('share-wa').href = `https://wa.me/?text=${text}%20${url}`;
+    document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+
+    // Related
+    const related = articles.filter(a => a.published && a.slug !== slug && a.category === article.category).slice(0, 3);
+    const relGrid = document.getElementById('related-grid');
+    if (related.length) {
+      relGrid.innerHTML = related.map(a => `
+        <article class="blog-card">
+          <div class="blog-img-wrap">
+            <div class="blog-img-placeholder">📖</div>
+            <span class="blog-cat-tag">${a.category}</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>${new Date(a.date).toLocaleDateString('pt-BR')}</span></div>
+            <h3 class="blog-title">${a.title}</h3>
+            <a href="artigo.html?slug=${a.slug}" class="blog-read-more">Ler mais <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      `).join('');
+    } else {
+      relGrid.innerHTML = `<p style="color:var(--text-light)">Nenhum artigo relacionado encontrado.</p>`;
+    }
+  }
+
+  function copyUrl() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      alert('Link copiado!');
+    });
+  }
+</script>
+<!-- WA Float -->
+<div class="wa-float">
+  <span class="wa-float-tooltip">Fale Conosco</span>
+  <a href="https://wa.me/5513981763452" target="_blank" class="wa-float-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+</body>
+</html>

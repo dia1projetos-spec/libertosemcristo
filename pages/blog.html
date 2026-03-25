@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Libertos em Cristo - Artigos de Fé e Inspiração</title>
+  <meta name="description" content="Leia artigos inspiradores sobre fé, crescimento espiritual, família e propósito. Blog da comunidade Libertos em Cristo com novos artigos toda semana.">
+  <meta name="keywords" content="blog cristão, artigos de fé, crescimento espiritual, mensagens inspiradoras, Libertos em Cristo">
+  <meta property="og:title" content="Blog | Libertos em Cristo">
+  <meta property="og:description" content="Artigos de fé, crescimento e inspiração da comunidade Libertos em Cristo.">
+  <link rel="canonical" href="https://libertosemcristo.com.br/pages/blog.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .blog-page-hero {
+      background: var(--deep);
+      padding: 160px 0 80px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .blog-page-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+    .blog-page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      position: relative;
+    }
+    .blog-page-hero p {
+      font-family: var(--font-accent);
+      font-style: italic;
+      color: rgba(255,255,255,0.65);
+      font-size: 1.15rem;
+      margin-top: 12px;
+      position: relative;
+    }
+    .blog-filters {
+      padding: 32px 0;
+      background: var(--cream-2);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      position: sticky;
+      top: 80px;
+      z-index: 50;
+    }
+    .filters-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-right: 4px;
+    }
+    .filter-btn {
+      padding: 7px 18px;
+      border: 1.5px solid rgba(201,168,76,0.3);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.3s;
+      background: transparent;
+      font-family: var(--font-body);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+    }
+    .blog-page-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .search-bar {
+      margin-left: auto;
+      position: relative;
+    }
+    .search-input {
+      padding: 8px 40px 8px 16px;
+      border: 1.5px solid rgba(201,168,76,0.3);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      outline: none;
+      background: var(--white);
+      color: var(--text);
+      width: 200px;
+      transition: all 0.3s;
+    }
+    .search-input:focus {
+      width: 260px;
+      border-color: var(--gold);
+    }
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 0.8rem;
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 64px;
+    }
+    .page-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(201,168,76,0.3);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-light);
+      cursor: pointer;
+      background: transparent;
+      transition: all 0.3s;
+      font-family: var(--font-body);
+    }
+    .page-btn:hover, .page-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+    }
+    @media (max-width: 900px) { .blog-page-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .blog-page-grid { grid-template-columns: 1fr; } .search-bar { width: 100%; } .search-input { width: 100%; } }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🕊️</text></svg>">
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header" class="scrolled" role="banner">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-main">Libertos em Cristo</span>
+        <span class="logo-sub">Comunidade de Fé</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/#sobre">Sobre</a></li>
+        <li><a href="/#biblioteca">Biblioteca</a></li>
+        <li><a href="/pages/blog.html">Blog</a></li>
+        <li><a href="/#depoimentos">Depoimentos</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/#membership" class="nav-member-btn">Quero Participar</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="blog-page-hero">
+  <div class="container">
+    <span class="section-tag" style="justify-content:center;">Reflexões & Inspiração</span>
+    <h1>Blog <em style="color:var(--gold-light);font-style:italic;">Libertos</em></h1>
+    <p>Artigos que alimentam a alma e fortalecem a caminhada</p>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="blog-filters">
+  <div class="container">
+    <div class="filters-row">
+      <span class="filter-label">Filtrar:</span>
+      <button class="filter-btn active" data-cat="all">Todos</button>
+      <button class="filter-btn" data-cat="Fé">Fé</button>
+      <button class="filter-btn" data-cat="Crescimento">Crescimento</button>
+      <button class="filter-btn" data-cat="Oração">Oração</button>
+      <button class="filter-btn" data-cat="Família">Família</button>
+      <button class="filter-btn" data-cat="Propósito">Propósito</button>
+      <button class="filter-btn" data-cat="Esperança">Esperança</button>
+      <div class="search-bar">
+        <input type="search" class="search-input" placeholder="Buscar artigos..." id="searchInput" aria-label="Buscar artigos">
+        <i class="fas fa-search search-icon"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG GRID -->
+<main>
+<section style="padding: 64px 0 100px;">
+  <div class="container">
+    <div class="blog-page-grid" id="blog-page-grid" role="feed"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-main">Libertos em Cristo</div>
+        <div class="logo-sub">Comunidade de Fé</div>
+        <p>Uma comunidade de fé que transforma vidas através do amor, esperança e graça.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/5513981763452" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <nav class="footer-links">
+          <a href="/">Início</a>
+          <a href="/#biblioteca">Biblioteca</a>
+          <a href="/pages/blog.html">Blog</a>
+          <a href="/#membership">Ser Membro</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h4>Categorias</h4>
+        <nav class="footer-links">
+          <a href="#">Fé</a>
+          <a href="#">Crescimento</a>
+          <a href="#">Família</a>
+          <a href="#">Oração</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 Libertos em Cristo. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // DB
+  const DB = {
+    get(k) { try { return JSON.parse(localStorage.getItem('lec_'+k))||[]; } catch { return []; } }
+  };
+
+  const PAGE_SIZE = 9;
+  let allArticles = [];
+  let filtered = [];
+  let currentPage = 1;
+  let currentCat = 'all';
+  let searchQuery = '';
+
+  const categoryEmoji = {'Fé':'🙏','Crescimento':'🌱','Comunidade':'👥','Oração':'✨','Propósito':'🎯','Família':'❤️','Esperança':'🌟','Identidade':'🪞','Cura Interior':'💫','Serviço':'🤲'};
+
+  function formatDate(d) {
+    return new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  }
+
+  function filter() {
+    filtered = allArticles.filter(a => {
+      const matchCat = currentCat === 'all' || a.category === currentCat;
+      const matchSearch = !searchQuery || 
+        a.title.toLowerCase().includes(searchQuery) || 
+        a.excerpt.toLowerCase().includes(searchQuery);
+      return matchCat && matchSearch && a.published;
+    });
+    currentPage = 1;
+    render();
+  }
+
+  function render() {
+    const grid = document.getElementById('blog-page-grid');
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const page = filtered.slice(start, start + PAGE_SIZE);
+
+    if (!page.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-light);"><p style="font-size:1.2rem;">Nenhum artigo encontrado.</p></div>';
+      document.getElementById('pagination').innerHTML = '';
+      return;
+    }
+
+    grid.innerHTML = page.map(a => {
+      const em = categoryEmoji[a.category] || '📖';
+      return `
+        <article class="blog-card fade-in">
+          <div class="blog-img-wrap">
+            ${a.image ? `<img src="${a.image}" class="blog-img" alt="${a.title}" loading="lazy">` : `<div class="blog-img-placeholder">${em}</div>`}
+            <span class="blog-cat-tag">${a.category}</span>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span>${formatDate(a.date)}</span>
+              <div class="dot"></div>
+              <span>${a.readTime}</span>
+            </div>
+            <h2 class="blog-title">${a.title}</h2>
+            <p class="blog-excerpt">${a.excerpt}</p>
+            <a href="artigo.html?slug=${a.slug}" class="blog-read-more">Ler mais <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    // Pagination
+    const total = Math.ceil(filtered.length / PAGE_SIZE);
+    const pag = document.getElementById('pagination');
+    if (total <= 1) { pag.innerHTML = ''; return; }
+
+    pag.innerHTML = Array.from({length: total}, (_,i) => i+1).map(n => 
+      `<button class="page-btn ${n===currentPage?'active':''}" onclick="goPage(${n})">${n}</button>`
+    ).join('');
+
+    // Fade-in
+    document.querySelectorAll('.fade-in').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 50);
+    });
+  }
+
+  function goPage(n) {
+    currentPage = n;
+    render();
+    window.scrollTo({top: document.querySelector('.blog-filters').offsetTop - 100, behavior: 'smooth'});
+  }
+
+  // Init
+  allArticles = DB.get('articles').sort((a,b) => new Date(b.date)-new Date(a.date));
+  filtered = allArticles.filter(a => a.published);
+  render();
+
+  // Filters
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      filter();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value.toLowerCase().trim();
+    filter();
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 0);
+  });
+</script>
+<!-- WA Float -->
+<div class="wa-float">
+  <span class="wa-float-tooltip">Fale Conosco</span>
+  <a href="https://wa.me/5513981763452" target="_blank" class="wa-float-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+</body>
+</html>

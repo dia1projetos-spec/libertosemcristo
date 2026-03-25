@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca | Libertos em Cristo - Materiais de Estudo Gratuitos</title>
+  <meta name="description" content="Acesse gratuitamente livros, estudos bíblicos e materiais de crescimento espiritual da comunidade Libertos em Cristo.">
+  <meta name="keywords" content="biblioteca cristã, livros gratuitos, estudos bíblicos, materiais de fé, Libertos em Cristo">
+  <link rel="canonical" href="https://libertosemcristo.com.br/pages/biblioteca.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .lib-hero {
+      background: var(--deep);
+      padding: 160px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .lib-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.08), transparent 70%);
+    }
+    .lib-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      position: relative;
+    }
+    .lib-hero p {
+      font-family: var(--font-accent);
+      font-style: italic;
+      color: rgba(255,255,255,0.65);
+      font-size: 1.1rem;
+      margin-top: 12px;
+      position: relative;
+    }
+    .lib-filters {
+      padding: 28px 0;
+      background: var(--cream-2);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      position: sticky;
+      top: 80px;
+      z-index: 50;
+    }
+    .lib-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lib-filter-btn {
+      padding: 7px 18px;
+      border: 1.5px solid rgba(201,168,76,0.3);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.3s;
+      background: transparent;
+      font-family: var(--font-body);
+    }
+    .lib-filter-btn:hover, .lib-filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+      padding: 64px 0 100px;
+    }
+    .book-card-full {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--deep-2);
+      position: relative;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    .book-card-full:hover {
+      transform: scale(1.04) translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .book-cover-full {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+    }
+    .book-cover-placeholder-full {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #1a2a3a, #8B6914);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .book-overlay-full {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(13,27,42,0.97) 0%, transparent 55%);
+      opacity: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      transition: opacity 0.4s;
+    }
+    .book-card-full:hover .book-overlay-full { opacity: 1; }
+    .book-info-full h4 { font-family: var(--font-display); font-size: 0.95rem; color: var(--white); margin-bottom: 4px; }
+    .book-info-full p { font-size: 0.75rem; color: var(--gold-light); margin-bottom: 12px; }
+    .book-info-full a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; background: var(--gold); color: var(--white);
+      font-size: 0.72rem; font-weight: 700; border-radius: 4px; text-decoration: none;
+    }
+    .book-label {
+      padding: 12px;
+      background: var(--deep-2);
+    }
+    .book-label h4 { font-family: var(--font-display); font-size: 0.9rem; color: var(--white); margin-bottom: 2px; }
+    .book-label p { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+    .badge-new {
+      position: absolute; top: 10px; left: 10px;
+      padding: 3px 10px; background: var(--accent); color: var(--white);
+      font-size: 0.65rem; font-weight: 700; border-radius: 3px;
+    }
+    @media (max-width: 768px) { .books-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .books-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>📚</text></svg>">
+</head>
+<body>
+
+<header id="header" class="scrolled">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-main">Libertos em Cristo</span>
+        <span class="logo-sub">Comunidade de Fé</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Início</a></li>
+        <li><a href="/pages/blog.html">Blog</a></li>
+        <li><a href="/pages/biblioteca.html">Biblioteca</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/#membership" class="nav-member-btn">Quero Participar</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="lib-hero">
+  <div class="container">
+    <span class="section-tag" style="justify-content:center;">Estude Conosco</span>
+    <h1>Nossa <em style="color:var(--gold-light);font-style:italic;">Biblioteca</em></h1>
+    <p>Materiais gratuitos para aprofundar sua fé e conhecimento</p>
+  </div>
+</div>
+
+<div class="lib-filters">
+  <div class="container">
+    <div class="lib-filter-row">
+      <span style="font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-light);margin-right:4px;">Filtrar:</span>
+      <button class="lib-filter-btn active" data-cat="all">Todos</button>
+      <button class="lib-filter-btn" data-cat="Teologia">Teologia</button>
+      <button class="lib-filter-btn" data-cat="Devocional">Devocional</button>
+      <button class="lib-filter-btn" data-cat="Oração">Oração</button>
+      <button class="lib-filter-btn" data-cat="Família">Família</button>
+      <button class="lib-filter-btn" data-cat="Propósito">Propósito</button>
+      <button class="lib-filter-btn" data-cat="Liderança">Liderança</button>
+    </div>
+  </div>
+</div>
+
+<main>
+<section>
+  <div class="container">
+    <div class="books-grid" id="books-grid"></div>
+  </div>
+</section>
+</main>
+
+<footer id="footer">
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center;">
+      <p>© 2025 Libertos em Cristo. <a href="/" style="color:var(--gold)">← Voltar ao Início</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const DB = { get(k) { try { return JSON.parse(localStorage.getItem('lec_'+k))||[]; } catch { return []; } } };
+  let allBooks = DB.get('books').filter(b => b.published);
+  let currentCat = 'all';
+
+  function render() {
+    const filtered = currentCat === 'all' ? allBooks : allBooks.filter(b => b.category === currentCat);
+    const grid = document.getElementById('books-grid');
+    
+    if (!filtered.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:80px;color:var(--text-light);">Nenhum livro nesta categoria ainda.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(b => `
+      <div class="book-card-full">
+        ${b.new ? '<span class="badge-new">Novo</span>' : ''}
+        ${b.cover ? `<img src="${b.cover}" class="book-cover-full" alt="${b.title}" loading="lazy">` : `<div class="book-cover-placeholder-full">📖</div>`}
+        <div class="book-overlay-full">
+          <div class="book-info-full">
+            <h4>${b.title}</h4>
+            <p>${b.author} · ${b.category}</p>
+            ${b.pdf ? `<a href="${b.pdf}" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Ler PDF</a>` : `<span style="opacity:0.5"><i class="fas fa-clock"></i> Em Breve</span>`}
+          </div>
+        </div>
+        <div class="book-label">
+          <h4>${b.title}</h4>
+          <p>${b.author}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.querySelectorAll('.lib-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lib-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      render();
+    });
+  });
+
+  render();
+</script>
+<!-- WA Float -->
+<div class="wa-float">
+  <span class="wa-float-tooltip">Fale Conosco</span>
+  <a href="https://wa.me/5513981763452" target="_blank" class="wa-float-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+</body>
+</html>

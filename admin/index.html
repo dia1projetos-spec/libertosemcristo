@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área Administrativa | Libertos em Cristo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⚙️</text></svg>">
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="admin-sidebar" id="sidebar" role="navigation" aria-label="Menu administrativo">
+  <div class="sidebar-logo">
+    <div class="logo-main">Libertos em Cristo</div>
+    <div class="logo-sub">Painel Administrativo</div>
+  </div>
+
+  <div class="sidebar-section">Geral</div>
+  <a href="#" class="sidebar-link active" data-panel="dashboard">
+    <i class="fas fa-home"></i> Dashboard
+  </a>
+
+  <div class="sidebar-section">Conteúdo</div>
+  <a href="#" class="sidebar-link" data-panel="articles">
+    <i class="fas fa-newspaper"></i> Artigos do Blog
+  </a>
+  <a href="#" class="sidebar-link" data-panel="books">
+    <i class="fas fa-book"></i> Biblioteca
+  </a>
+  <a href="#" class="sidebar-link" data-panel="slides">
+    <i class="fas fa-images"></i> Slides do Hero
+  </a>
+
+  <div class="sidebar-section">Comunidade</div>
+  <a href="#" class="sidebar-link" data-panel="members">
+    <i class="fas fa-users"></i> Pedidos de Membros
+  </a>
+
+  <a href="#" class="sidebar-link" data-panel="meetings">
+    <i class="fas fa-calendar-alt"></i> Reuniões & Eventos
+  </a>
+
+  <div class="sidebar-section">Sistema</div>
+  <a href="#" class="sidebar-link" data-panel="settings">
+    <i class="fas fa-cog"></i> Configurações
+  </a>
+  <a href="../index.html" class="sidebar-link">
+    <i class="fas fa-external-link-alt"></i> Ver Site
+  </a>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar">A</div>
+      <div>
+        <div class="user-name">Administrador</div>
+        <div class="user-role">Super Admin</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<div class="admin-main">
+
+  <!-- TOP BAR -->
+  <div class="admin-topbar">
+    <div class="topbar-title">
+      <h1 id="panel-title">Dashboard</h1>
+      <p>Libertos em Cristo — Painel de Controle</p>
+    </div>
+    <div class="topbar-actions">
+      <a href="../index.html" class="topbar-btn" target="_blank">
+        <i class="fas fa-eye"></i> Ver Site
+      </a>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="admin-content">
+
+    <!-- ===== DASHBOARD PANEL ===== -->
+    <div class="admin-panel active" id="panel-dashboard">
+      
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-newspaper"></i></div>
+          <div class="stat-number" id="stat-articles">0</div>
+          <div class="stat-label">Artigos Publicados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-book"></i></div>
+          <div class="stat-number" id="stat-books">0</div>
+          <div class="stat-label">Livros na Biblioteca</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-images"></i></div>
+          <div class="stat-number" id="stat-slides">0</div>
+          <div class="stat-label">Slides Ativos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-number" id="stat-members">0</div>
+          <div class="stat-label">Pedidos de Membros</div>
+        </div>
+      </div>
+
+      <!-- Recent Members -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3><i class="fas fa-users" style="color:var(--gold);margin-right:8px;"></i>Pedidos de Participação Recentes</h3>
+          <button class="btn btn-outline btn-sm" onclick="showPanel('members');document.querySelector('[data-panel=members]').click()">
+            Ver Todos
+          </button>
+        </div>
+        <div class="admin-card-body" style="padding:0;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>WhatsApp</th>
+                <th>Data</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="recent-members">
+              <tr><td colspan="4" style="text-align:center;color:var(--text-dim);padding:32px;">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Ações Rápidas</h3>
+        </div>
+        <div class="admin-card-body">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="document.querySelector('[data-panel=articles]').click();setTimeout(()=>openArticleForm(),100)">
+              <i class="fas fa-plus"></i> Novo Artigo
+            </button>
+            <button class="btn btn-gold" onclick="document.querySelector('[data-panel=books]').click();setTimeout(()=>openBookForm(),100)">
+              <i class="fas fa-plus"></i> Novo Livro
+            </button>
+            <button class="btn btn-gold" onclick="document.querySelector('[data-panel=slides]').click();setTimeout(()=>openSlideForm(),100)">
+              <i class="fas fa-plus"></i> Novo Slide
+            </button>
+            <a href="../index.html" target="_blank" class="btn btn-outline">
+              <i class="fas fa-eye"></i> Visualizar Site
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storage Info -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3><i class="fas fa-database" style="color:var(--gold);margin-right:8px;"></i>Informações sobre Armazenamento</h3>
+        </div>
+        <div class="admin-card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div>
+              <h4 style="color:var(--gold-light);font-family:var(--font-display);margin-bottom:12px;">📁 Para PDFs e Livros</h4>
+              <p style="font-size:0.87rem;color:var(--text-dim);line-height:1.7;">
+                <strong style="color:var(--white);">Google Drive (recomendado):</strong> Suba o PDF no Drive, gere o link de compartilhamento e cole no campo "URL do PDF".<br><br>
+                <strong style="color:var(--white);">Alternativas gratuitas:</strong> Archive.org (ilimitado), Dropbox (2GB grátis).<br><br>
+                <strong style="color:var(--gold);">Dica:</strong> Para imagens de capa, use o Cloudinary (25GB grátis) ou imgbb.com.
+              </p>
+            </div>
+            <div>
+              <h4 style="color:var(--gold-light);font-family:var(--font-display);margin-bottom:12px;">🎥 Para Vídeos (Futuro)</h4>
+              <p style="font-size:0.87rem;color:var(--text-dim);line-height:1.7;">
+                <strong style="color:var(--white);">YouTube (recomendado):</strong> Canal gratuito, ilimitado, SEO poderoso e boa velocidade.<br><br>
+                <strong style="color:var(--white);">Vimeo Basic:</strong> 5GB grátis, sem anúncios, visual mais profissional.<br><br>
+                <strong style="color:var(--gold);">Dica:</strong> YouTube é melhor para SEO e alcance orgânico.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== ARTICLES PANEL ===== -->
+    <div class="admin-panel" id="panel-articles">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3><i class="fas fa-newspaper" style="color:var(--gold);margin-right:8px;"></i>Artigos do Blog</h3>
+          <button class="btn btn-gold" onclick="openArticleForm()">
+            <i class="fas fa-plus"></i> Novo Artigo
+          </button>
+        </div>
+        <div class="admin-card-body" style="padding:0;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Categoria</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="articles-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== BOOKS PANEL ===== -->
+    <div class="admin-panel" id="panel-books">
+      <div class="admin-card" style="margin-bottom:20px;padding:20px 24px;background:rgba(201,168,76,0.08);border-color:rgba(201,168,76,0.3);">
+        <p style="font-size:0.87rem;color:var(--text-dim);">
+          <i class="fas fa-info-circle" style="color:var(--gold);margin-right:8px;"></i>
+          <strong style="color:var(--gold-light);">PDFs:</strong> Suba no Google Drive, Archive.org ou Dropbox e cole a URL pública. 
+          <strong style="color:var(--gold-light);">Capas:</strong> Use Cloudinary.com ou imgbb.com (gratuitos) para hospedar imagens.
+        </p>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3><i class="fas fa-book" style="color:var(--gold);margin-right:8px;"></i>Biblioteca de Livros</h3>
+          <button class="btn btn-gold" onclick="openBookForm()">
+            <i class="fas fa-plus"></i> Novo Livro
+          </button>
+        </div>
+        <div class="admin-card-body" style="padding:0;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Livro</th>
+                <th>Autor</th>
+                <th>Categoria</th>
+                <th>PDF / Destaque</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="books-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SLIDES PANEL ===== -->
+    <div class="admin-panel" id="panel-slides">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3><i class="fas fa-images" style="color:var(--gold);margin-right:8px;"></i>Slides do Hero</h3>
+          <button class="btn btn-gold" onclick="openSlideForm()">
+            <i class="fas fa-plus"></i> Novo Slide
+          </button>
+        </div>
+        <div class="admin-card-body">
+          <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:20px;">
+            <i class="fas fa-info-circle" style="color:var(--gold);"></i>
+            Ative/desative slides e edite seus textos. Para imagens de fundo, use URLs do Unsplash ou Cloudinary.
+          </p>
+          <div id="slides-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MEMBERS PANEL ===== -->
+    <div class="admin-panel" id="panel-members">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3><i class="fas fa-users" style="color:var(--gold);margin-right:8px;"></i>Pedidos de Participação</h3>
+        </div>
+        <div class="admin-card-body" style="padding:0;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>WhatsApp</th>
+                <th>Data do Pedido</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="members-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MEETINGS PANEL ===== -->
+    <div class="admin-panel" id="panel-meetings">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Reuniões & Eventos</h3>
+          <button class="btn btn-gold" onclick="openMeetingForm()">
+            <i class="fas fa-plus"></i> Nova Reunião
+          </button>
+        </div>
+        <div id="meetings-list" style="padding: 8px 0;"></div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS PANEL ===== -->
+    <div class="admin-panel" id="panel-settings">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3>Configurações Gerais</h3>
+        </div>
+        <div class="admin-card-body">
+          <div class="form-group">
+            <label class="form-label">Nome da Comunidade</label>
+            <input type="text" class="form-control" value="Libertos em Cristo" id="cfg-church-name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp para Contato</label>
+            <input type="text" class="form-control" value="5513981763452" id="cfg-whatsapp">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Slogan / Subtítulo</label>
+            <input type="text" class="form-control" value="Comunidade de Fé" id="cfg-slogan">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descrição SEO</label>
+            <textarea class="form-control" rows="3" id="cfg-description">Libertos em Cristo é uma comunidade de fé que transforma vidas através do amor, esperança e graça.</textarea>
+          </div>
+          <button class="btn btn-gold" onclick="saveSettings()">
+            <i class="fas fa-save"></i> Salvar Configurações
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 style="color:var(--danger)"><i class="fas fa-exclamation-triangle"></i> Zona de Perigo</h3>
+        </div>
+        <div class="admin-card-body">
+          <p style="color:var(--text-dim);font-size:0.87rem;margin-bottom:16px;">Estas ações são irreversíveis. Use com cuidado.</p>
+          <button class="btn btn-danger" onclick="clearAllData()">
+            <i class="fas fa-trash"></i> Limpar Todos os Dados
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /admin-content -->
+</div><!-- /admin-main -->
+
+<!-- ===== MODALS ===== -->
+
+<!-- Article Modal -->
+<div class="modal-overlay" id="article-modal" onclick="if(event.target===this)closeModal('article-modal')">
+  <div class="modal" style="max-width:800px;width:95%;">
+    <button class="modal-close" onclick="closeModal('article-modal')"><i class="fas fa-times"></i></button>
+    <h2 id="article-modal-title" style="font-family:var(--font-display);font-size:1.5rem;color:var(--deep);margin-bottom:24px;">Novo Artigo</h2>
+    
+    <input type="hidden" id="article-id">
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Título *</label>
+        <input type="text" id="article-title" class="form-control" placeholder="Título do artigo...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Slug (URL)</label>
+        <input type="text" id="article-slug" class="form-control" placeholder="gerado-automaticamente">
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Categoria</label>
+        <select id="article-category" class="form-control">
+          <option>Fé</option><option>Crescimento</option><option>Comunidade</option>
+          <option>Oração</option><option>Propósito</option><option>Família</option>
+          <option>Esperança</option><option>Identidade</option><option>Cura Interior</option><option>Serviço</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Autor</label>
+        <input type="text" id="article-author" class="form-control" value="Pr. João Silva">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Tempo de Leitura</label>
+      <input type="text" id="article-read-time" class="form-control" value="5 min" style="max-width:120px;">
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Resumo / Excerpt *</label>
+      <textarea id="article-excerpt" class="form-control" rows="3" placeholder="Breve descrição do artigo (aparece na listagem)..."></textarea>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Conteúdo Completo</label>
+      <div class="editor-toolbar">
+        <button class="editor-btn" onclick="execFormat('bold')" title="Negrito"><b>B</b></button>
+        <button class="editor-btn" onclick="execFormat('italic')" title="Itálico"><i>I</i></button>
+        <button class="editor-btn" onclick="execFormat('underline')" title="Sublinhado"><u>U</u></button>
+        <button class="editor-btn" onclick="execFormat('formatBlock','<h2>')" title="Título H2">H2</button>
+        <button class="editor-btn" onclick="execFormat('formatBlock','<h3>')" title="Título H3">H3</button>
+        <button class="editor-btn" onclick="execFormat('formatBlock','<p>')" title="Parágrafo">P</button>
+        <button class="editor-btn" onclick="execFormat('insertUnorderedList')" title="Lista">• Lista</button>
+        <button class="editor-btn" onclick="execFormat('formatBlock','<blockquote>')" title="Citação">❝</button>
+        <button class="editor-btn" onclick="execFormat('insertHorizontalRule')" title="Linha">——</button>
+      </div>
+      <div id="article-content" class="editor-content" contenteditable="true" 
+           placeholder="Escreva o conteúdo completo do artigo aqui..."></div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:20px;justify-content:space-between;margin-top:8px;">
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-dim);cursor:pointer;">
+        <input type="checkbox" id="article-published" checked style="accent-color:var(--gold);width:16px;height:16px;">
+        Publicar imediatamente
+      </label>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-outline" onclick="closeModal('article-modal')">Cancelar</button>
+        <button class="btn btn-gold" onclick="saveArticle()"><i class="fas fa-save"></i> Salvar Artigo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Book Modal -->
+<div class="modal-overlay" id="book-modal" onclick="if(event.target===this)closeModal('book-modal')">
+  <div class="modal" style="max-width:640px;width:95%;">
+    <button class="modal-close" onclick="closeModal('book-modal')"><i class="fas fa-times"></i></button>
+    <h2 id="book-modal-title" style="font-family:var(--font-display);font-size:1.5rem;color:var(--deep);margin-bottom:24px;">Novo Livro</h2>
+    
+    <input type="hidden" id="book-id">
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Título do Livro *</label>
+        <input type="text" id="book-title" class="form-control" placeholder="Título do livro...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Autor</label>
+        <input type="text" id="book-author" class="form-control" placeholder="Nome do autor...">
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Categoria</label>
+        <select id="book-category" class="form-control">
+          <option>Teologia</option><option>Devocional</option><option>Oração</option>
+          <option>Família</option><option>Propósito</option><option>Liderança</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Descrição</label>
+      <textarea id="book-description" class="form-control" rows="2" placeholder="Breve descrição do livro..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        URL do PDF
+        <small style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim);margin-left:8px;">
+          (Google Drive, Archive.org, Dropbox)
+        </small>
+      </label>
+      <input type="url" id="book-pdf-url" class="form-control" placeholder="https://drive.google.com/file/d/...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        URL da Capa
+        <small style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim);margin-left:8px;">
+          (Cloudinary, imgbb.com, Google Drive)
+        </small>
+      </label>
+      <input type="url" id="book-cover-url" class="form-control" placeholder="https://res.cloudinary.com/...">
+    </div>
+
+    <div style="display:flex;align-items:center;gap:24px;margin-bottom:24px;">
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer;color:var(--text-dim);">
+        <input type="checkbox" id="book-new" style="accent-color:var(--gold);width:16px;height:16px;">
+        Marcar como "Novo"
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer;color:var(--text-dim);">
+        <input type="checkbox" id="book-published" checked style="accent-color:var(--gold);width:16px;height:16px;">
+        Publicar na biblioteca
+      </label>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal('book-modal')">Cancelar</button>
+      <button class="btn btn-gold" onclick="saveBook()"><i class="fas fa-save"></i> Salvar Livro</button>
+    </div>
+  </div>
+</div>
+
+<!-- Slide Modal -->
+<div class="modal-overlay" id="slide-modal" onclick="if(event.target===this)closeModal('slide-modal')">
+  <div class="modal" style="max-width:640px;width:95%;">
+    <button class="modal-close" onclick="closeModal('slide-modal')"><i class="fas fa-times"></i></button>
+    <h2 style="font-family:var(--font-display);font-size:1.5rem;color:var(--deep);margin-bottom:24px;">Editar Slide</h2>
+    
+    <input type="hidden" id="slide-id">
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Tag (pequeno texto acima)</label>
+        <input type="text" id="slide-tag" class="form-control" placeholder="Ex: Bem-vindo">
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Título Principal</label>
+        <input type="text" id="slide-title" class="form-control" placeholder="Primeira linha do título">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Destaque (em itálico)</label>
+        <input type="text" id="slide-title-em" class="form-control" placeholder="Palavra dourada em itálico">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Descrição</label>
+      <textarea id="slide-desc" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Botão 1 (Dourado)</label>
+        <input type="text" id="slide-btn1" class="form-control" value="Conhecer a Comunidade">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Botão 2 (Fantasma)</label>
+        <input type="text" id="slide-btn2" class="form-control" value="Saber Mais">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        URL da Imagem de Fundo
+        <small style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim);margin-left:8px;">
+          (Unsplash: unsplash.com/photos/... ou Cloudinary)
+        </small>
+      </label>
+      <input type="url" id="slide-bg" class="form-control" placeholder="https://images.unsplash.com/...">
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer;color:var(--text-dim);">
+        <input type="checkbox" id="slide-active" checked style="accent-color:var(--gold);width:16px;height:16px;">
+        Slide Ativo
+      </label>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-outline" onclick="closeModal('slide-modal')">Cancelar</button>
+        <button class="btn btn-gold" onclick="saveSlide()"><i class="fas fa-save"></i> Salvar Slide</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="meeting-modal" onclick="if(event.target===this)closeModal('meeting-modal')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('meeting-modal')"><i class="fas fa-times"></i></button>
+    <h3 class="modal-title" id="meeting-modal-title">Nova Reunião</h3>
+    <input type="hidden" id="meeting-id">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Título da Reunião *</label>
+        <input type="text" id="meeting-title" class="form-control" placeholder="Ex: Culto de Celebração">
+      </div>
+    </div>
+
+    <div class="form-row two-col">
+      <div class="form-group">
+        <label class="form-label">Data *</label>
+        <input type="date" id="meeting-date" class="form-control">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Horário *</label>
+        <input type="time" id="meeting-time" class="form-control" value="19:00">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Tema / Assunto</label>
+      <input type="text" id="meeting-theme" class="form-control" placeholder="Ex: A Graça que Nos Basta">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Link da Reunião Online <span style="font-size:0.75rem;color:var(--text-dim);font-weight:400;">(opcional — aparece como botão no site)</span></label>
+      <input type="url" id="meeting-link" class="form-control" placeholder="https://meet.google.com/... ou https://zoom.us/...">
+    </div>
+
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="meeting-active" checked style="accent-color:var(--gold);width:16px;height:16px;">
+        <span class="form-label" style="margin:0;">Publicar no calendário do site</span>
+      </label>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('meeting-modal')">Cancelar</button>
+      <button class="btn btn-gold" onclick="saveMeeting()"><i class="fas fa-save"></i> Salvar Reunião</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/admin.js"></script>
+<script>
+  function saveSettings() {
+    showAdminNotif('Configurações salvas!', 'success');
+  }
+  function clearAllData() {
+    if (!confirm('ATENÇÃO: Isso apagará TODOS os dados. Tem certeza?')) return;
+    if (!confirm('Última chance. Confirma a exclusão de todos os dados?')) return;
+    Object.keys(localStorage).filter(k => k.startsWith('lec_')).forEach(k => localStorage.removeItem(k));
+    showAdminNotif('Dados limpos. Recarregue a página.', 'success');
+    setTimeout(() => location.reload(), 2000);
+  }
+</script>
+</body>
+</html>
